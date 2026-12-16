@@ -1,0 +1,9 @@
+{
+    "name": "drupal/livecounter",
+    "type": "drupal-module",
+    "description": "Counts viewers of a live broadcast, keeps daily history and provides stream status and viewer counter blocks.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "drupal/core": "^10.5 || ^11 || ^12"
+    }
+}

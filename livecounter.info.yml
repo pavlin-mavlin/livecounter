@@ -1,0 +1,10 @@
+name: 'Live Counter'
+type: module
+description: 'Counts viewers of a live broadcast, keeps daily history and provides "stream status" and "viewer counter" blocks.'
+package: Media
+core_version_requirement: ^10.5 || ^11 || ^12
+configure: livecounter.settings
+dependencies:
+  - drupal:block
+'interface translation project': livecounter
+'interface translation server pattern': modules/livecounter/translations/%language.po

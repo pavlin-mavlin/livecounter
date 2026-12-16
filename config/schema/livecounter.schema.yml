@@ -1,0 +1,41 @@
+livecounter.settings:
+  type: config_object
+  label: 'Live counter settings'
+  mapping:
+    timeout:
+      type: integer
+      label: 'Seconds without a request after which a viewer has left'
+    visitor_mode:
+      type: string
+      label: 'How viewers are told apart: ip or browser'
+    total_offset:
+      type: integer
+      label: 'Views counted before the module was installed'
+
+block.settings.livecounter_stream_status:
+  type: block_settings
+  label: 'Broadcast status block'
+  mapping:
+    stream_url:
+      type: string
+      label: 'Playlist URL'
+    interval:
+      type: integer
+      label: 'Check interval, seconds'
+    live_text:
+      type: label
+      label: 'Text while on air'
+    offline_text:
+      type: label
+      label: 'Text without broadcast'
+
+block.settings.livecounter_counter:
+  type: block_settings
+  label: 'Viewer counter block'
+  mapping:
+    format:
+      type: label
+      label: 'Text format'
+    interval:
+      type: integer
+      label: 'Update interval, seconds'

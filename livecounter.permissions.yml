@@ -1,0 +1,8 @@
+administer livecounter:
+  title: 'Administer live counter'
+  description: 'Change live counter settings.'
+  restrict access: true
+view livecounter reports:
+  title: 'View live counter reports'
+  description: 'See the daily history of broadcast viewers.'
+  restrict access: true

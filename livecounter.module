@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Hooks of the Live Counter module for Drupal 10.
+ *
+ * Drupal 11.1 and newer call \Drupal\livecounter\Hook\LiveCounterHooks
+ * instead and skip the functions marked with #[LegacyHook].
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\livecounter\Hook\LiveCounterHooks;
+
+/**
+ * Implements hook_cron().
+ */
+#[LegacyHook]
+function livecounter_cron(): void {
+  \Drupal::service(LiveCounterHooks::class)->cron();
+}

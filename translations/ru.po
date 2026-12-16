@@ -1,0 +1,137 @@
+# Russian translation of Live Counter.
+msgid ""
+msgstr ""
+"Project-Id-Version: livecounter\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((((n%10)==1)&&((n%100)!=11))?(0):(((((n%10)>=2)&&((n%10)<=4))&&(((n%100)<10)||((n%100)>=20)))?(1):2));\n"
+
+msgid "Live Counter"
+msgstr "Счётчик зрителей трансляции"
+
+msgid "Counts viewers of a live broadcast, keeps daily history and provides \"stream status\" and \"viewer counter\" blocks."
+msgstr "Считает зрителей прямой трансляции, хранит историю по дням и даёт блоки «Статус трансляции» и «Счётчик зрителей»."
+
+msgid "Administer live counter"
+msgstr "Настройка счётчика зрителей"
+
+msgid "Change live counter settings."
+msgstr "Изменение настроек счётчика зрителей."
+
+msgid "View live counter reports"
+msgstr "Просмотр отчёта о зрителях трансляции"
+
+msgid "See the daily history of broadcast viewers."
+msgstr "Просмотр истории зрителей трансляции по дням."
+
+msgid "Broadcast viewers"
+msgstr "Зрители трансляции"
+
+msgid "Daily history of broadcast viewers."
+msgstr "История зрителей трансляции по дням."
+
+msgid "Live counter"
+msgstr "Счётчик зрителей"
+
+msgid "Settings of the broadcast viewer counter."
+msgstr "Настройки счётчика зрителей трансляции."
+
+msgid "Broadcast status"
+msgstr "Статус трансляции"
+
+msgid "Viewer counter"
+msgstr "Счётчик зрителей"
+
+msgid "On air!"
+msgstr "В эфире!"
+
+msgid "There is no broadcast now."
+msgstr "Трансляция не ведётся"
+
+msgid "HLS playlist URL"
+msgstr "Адрес плейлиста HLS"
+
+msgid "For example /stream/hls/stream.m3u8 or https://example.com/stream/hls/stream.m3u8. A playlist on another domain must be served with CORS headers."
+msgstr "Например, /stream/hls/stream.m3u8 или https://example.com/stream/hls/stream.m3u8. Плейлист с другого домена должен отдаваться с заголовками CORS."
+
+msgid "Check interval, seconds"
+msgstr "Интервал проверки, секунд"
+
+msgid "Text while on air"
+msgstr "Текст во время эфира"
+
+msgid "HTML is allowed."
+msgstr "Можно использовать HTML."
+
+msgid "Text when there is no broadcast"
+msgstr "Текст, когда трансляции нет"
+
+msgid "Total views: @total ❖ today: @today ❖ today max: @today_max ❖ now: @now"
+msgstr "Всего просмотров: @total ❖ сегодня всего: @today ❖ сегодня макс.: @today_max ❖ сейчас: @now"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Placeholders: @total – all views, @today – views today, @today_max – maximum simultaneous viewers today, @now – watching now. HTML is allowed."
+msgstr "Подстановки: @total – всего просмотров, @today – просмотров сегодня, @today_max – максимум одновременных зрителей сегодня, @now – смотрят сейчас. Можно использовать HTML."
+
+msgid "Update interval, seconds"
+msgstr "Интервал обновления, секунд"
+
+msgid "Must be several times shorter than the viewer timeout in the module settings."
+msgstr "Должен быть в несколько раз меньше времени ожидания зрителя в настройках модуля."
+
+msgid "Total views: @count"
+msgstr "Всего просмотров: @count"
+
+msgid "Views today: @count"
+msgstr "Просмотров сегодня: @count"
+
+msgid "Maximum simultaneous viewers today: @count"
+msgstr "Максимум одновременных зрителей сегодня: @count"
+
+msgid "Watching now: @count"
+msgstr "Смотрят сейчас: @count"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Number of views"
+msgstr "Просмотров"
+
+msgid "Maximum simultaneous viewers"
+msgstr "Максимум одновременных зрителей"
+
+msgid "Time of maximum"
+msgstr "Время максимума"
+
+msgid "No broadcasts have been seen yet."
+msgstr "Трансляций пока не было."
+
+msgid "Viewer timeout, seconds"
+msgstr "Время ожидания зрителя, секунд"
+
+msgid "A viewer whose page sent no request for this time has left. The next request starts a new view. Keep it several times longer than the update interval of the counter block."
+msgstr "Если страница зрителя не присылала запросов дольше этого времени, зритель считается ушедшим, и следующий запрос начинает новый просмотр. Значение должно быть в несколько раз больше интервала обновления блока счётчика."
+
+msgid "How to tell viewers apart"
+msgstr "Как различать зрителей"
+
+msgid "By IP address. All viewers behind one router count as one viewer, as in the old script."
+msgstr "По IP-адресу. Все зрители за одним роутером считаются одним зрителем, как в старом скрипте."
+
+msgid "By browser. Every browser gets a random token, so viewers behind one router are counted separately."
+msgstr "По браузеру. Каждый браузер получает случайный идентификатор, поэтому зрители за одним роутером считаются по отдельности."
+
+msgid "Views before the module was installed"
+msgstr "Просмотры до установки модуля"
+
+msgid "Added to the total number of views. Enter here the \"total\" value of the old counter to continue its count."
+msgstr "Прибавляется к общему числу просмотров. Укажите здесь значение «total» старого счётчика, чтобы продолжить его счёт."
+
+msgid "Broadcast seen at"
+msgstr "Эфир замечен в"
+
+msgid "History by day. Only days when at least one viewer saw \"on air\" are kept."
+msgstr "История по дням. Сохраняются только дни, когда хотя бы один зритель видел надпись «В эфире!»."

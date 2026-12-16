@@ -1,0 +1,98 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the Live Counter module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function livecounter_schema(): array {
+  $schema['livecounter_visitor'] = [
+    'description' => 'Viewers that are watching the broadcast right now.',
+    'fields' => [
+      'visitor_id' => [
+        'description' => 'SHA-256 hash of the viewer IP address or browser token.',
+        'type' => 'varchar_ascii',
+        'length' => 64,
+        'not null' => TRUE,
+      ],
+      'first_seen' => [
+        'description' => 'Unix time of the first request of this view.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'last_seen' => [
+        'description' => 'Unix time of the last request.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['visitor_id'],
+    'indexes' => [
+      'last_seen' => ['last_seen'],
+    ],
+  ];
+
+  $schema['livecounter_daily'] = [
+    'description' => 'Daily history of broadcast viewers.',
+    'fields' => [
+      'day' => [
+        'description' => 'Date in the site time zone, YYYY-MM-DD.',
+        'type' => 'varchar_ascii',
+        'length' => 10,
+        'not null' => TRUE,
+      ],
+      'views' => [
+        'description' => 'Views started this day.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'max_online' => [
+        'description' => 'Maximum number of simultaneous viewers this day.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'max_online_time' => [
+        'description' => 'Unix time when max_online was first reached.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'live_time' => [
+        'description' => 'Unix time when a viewer first saw "on air" this day, 0 if never.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['day'],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Adds the time of the first "on air" of the day to the daily history.
+ */
+function livecounter_update_10001(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->fieldExists('livecounter_daily', 'live_time')) {
+    return;
+  }
+  $schema->addField('livecounter_daily', 'live_time', livecounter_schema()['livecounter_daily']['fields']['live_time']);
+  // It is unknown whether the broadcast ran on the days counted so far: keep
+  // them in the history, as before.
+  \Drupal::database()->update('livecounter_daily')
+    ->expression('live_time', 'max_online_time')
+    ->execute();
+}

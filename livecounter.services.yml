@@ -1,0 +1,9 @@
+services:
+  livecounter.counter:
+    class: Drupal\livecounter\LiveCounter
+    arguments: ['@database', '@config.factory', '@datetime.time']
+  Drupal\livecounter\LiveCounter:
+    alias: livecounter.counter
+  Drupal\livecounter\Hook\LiveCounterHooks:
+    class: Drupal\livecounter\Hook\LiveCounterHooks
+    autowire: true

@@ -1,0 +1,23 @@
+stream_status:
+  version: VERSION
+  js:
+    js/stream_status.js: {}
+  css:
+    component:
+      css/livecounter.css: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupal
+
+counter:
+  version: VERSION
+  js:
+    js/live_counter.js: {}
+  css:
+    component:
+      css/livecounter.css: {}
+  dependencies:
+    - core/jquery
+    - core/once
+    - core/drupal

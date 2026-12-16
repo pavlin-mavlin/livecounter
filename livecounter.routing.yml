@@ -1,0 +1,35 @@
+livecounter.ping:
+  path: '/livecounter/ping'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\livecounter\Controller\PingController::ping'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+livecounter.live:
+  path: '/livecounter/live'
+  methods: [POST]
+  defaults:
+    _controller: '\Drupal\livecounter\Controller\PingController::live'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+livecounter.report:
+  path: '/admin/reports/livecounter'
+  defaults:
+    _controller: '\Drupal\livecounter\Controller\ReportController::report'
+    _title: 'Broadcast viewers'
+  requirements:
+    _permission: 'view livecounter reports'
+
+livecounter.settings:
+  path: '/admin/config/media/livecounter'
+  defaults:
+    _form: '\Drupal\livecounter\Form\SettingsForm'
+    _title: 'Live counter'
+  requirements:
+    _permission: 'administer livecounter'

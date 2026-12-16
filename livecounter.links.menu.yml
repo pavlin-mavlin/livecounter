@@ -1,0 +1,11 @@
+livecounter.report:
+  title: 'Broadcast viewers'
+  description: 'Daily history of broadcast viewers.'
+  route_name: livecounter.report
+  parent: system.admin_reports
+
+livecounter.settings:
+  title: 'Live counter'
+  description: 'Settings of the broadcast viewer counter.'
+  route_name: livecounter.settings
+  parent: system.admin_config_media
